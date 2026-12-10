@@ -1,0 +1,15 @@
+# Data polos TIDAK boleh masuk repo publik
+*.xlsx
+*.xls
+*.csv
+*.plain.json
+web/data/
+_site/
+service-account*.json
+*.sa.json
+__pycache__/
+.env
+status/last_sync_lokal.json
+
+# Skrip Sheet cermin berisi ID Sheet sumber; dipasang di Apps Script, tidak perlu di repo
+apps_script/

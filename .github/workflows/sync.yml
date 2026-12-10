@@ -1,0 +1,91 @@
+name: Sync Dashboard Kontrak
+
+on:
+  schedule:
+    - cron: "0 23 * * *"        # 23.00 UTC = 06.00 WIB setiap hari
+  workflow_dispatch:             # tombol "Run workflow" untuk update manual
+    inputs:
+      force:
+        description: "Lewati cek penurunan jumlah kontrak (>20%)"
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths: ["web/**", "scripts/**", ".github/workflows/**"]   # tampilan/skrip berubah -> tayang ulang
+
+permissions:
+  contents: write    # commit status/last_sync.json (menjaga jadwal tetap aktif)
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  sync-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Cek Secrets sudah diisi
+        id: cek
+        env:
+          A: ${{ secrets.DASHBOARD_CODE }}
+          B: ${{ secrets.GOOGLE_SA_JSON }}
+          C: ${{ secrets.SHEET_FILE_ID }}
+        run: |
+          if [ -n "$A" ] && [ -n "$B" ] && [ -n "$C" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Secrets DASHBOARD_CODE / GOOGLE_SA_JSON / SHEET_FILE_ID belum lengkap. Sinkron dilewati."
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.cek.outputs.ready == 'true'
+
+      - uses: actions/setup-python@v5
+        if: steps.cek.outputs.ready == 'true'
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependency
+        if: steps.cek.outputs.ready == 'true'
+        run: pip install -r requirements.txt
+
+      - name: Ambil Google Sheet, validasi, enkripsi
+        if: steps.cek.outputs.ready == 'true'
+        env:
+          DASHBOARD_CODE: ${{ secrets.DASHBOARD_CODE }}
+          GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
+          SHEET_FILE_ID: ${{ secrets.SHEET_FILE_ID }}
+          PAGES_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          mkdir -p _site
+          cp -r web/. _site/
+          python scripts/sync.py --out _site/data --status status/last_sync.json
+
+      - uses: actions/configure-pages@v5
+        if: steps.cek.outputs.ready == 'true'
+
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.cek.outputs.ready == 'true'
+        with:
+          path: _site
+
+      - id: deployment
+        if: steps.cek.outputs.ready == 'true'
+        uses: actions/deploy-pages@v4
+
+      - name: Catat waktu sinkron (tanpa data)
+        if: steps.cek.outputs.ready == 'true'
+        run: |
+          git config user.name  "dashboard-bot"
+          git config user.email "dashboard-bot@users.noreply.github.com"
+          git add status/last_sync.json
+          git diff --cached --quiet || git commit -m "Sinkron data $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push || echo "Push status gagal (tidak kritis)."
