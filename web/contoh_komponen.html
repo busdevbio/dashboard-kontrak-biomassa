@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contoh komponen · Dashboard Biomassa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* khusus halaman contoh */
+  .judul-contoh{padding:20px 24px;border-bottom:1px solid var(--line);background:var(--card)}
+  .contoh-dua>section h2.sub{font-size:13px;color:var(--ink2);font-weight:500;margin-bottom:-6px}
+  .contoh-dua>section>.tema-nama{font-family:var(--f-head);font-size:22px;font-weight:600}
+  .pilih-statis .pilih-menu{display:block;position:static;margin-top:6px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-unduh" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-bendera" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+  <symbol id="i-keluar" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-portofolio" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 13h3M8 16h6"/></symbol>
+  <symbol id="i-tor" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13l2 2 4-4"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+  <symbol id="i-hapus" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+</svg>
+
+<div class="judul-contoh">
+  <h1>Contoh komponen</h1>
+  <p class="ket" style="margin-top:6px">Sistem desain Dashboard Biomassa. Kiri tema terang, kanan tema gelap. Susunan sama, hanya warna yang berbeda.</p>
+</div>
+
+<div class="contoh-dua">
+  <section id="terang"></section>
+  <section id="gelap" data-tema="gelap"></section>
+</div>
+
+<template id="isi">
+  <div class="tema-nama"></div>
+
+  <h2 class="sub">Logo dan menu</h2>
+  <div class="panel" style="background:var(--side);border-color:var(--side-line)">
+    <div class="logo" style="margin-bottom:14px">
+      <div class="logo-kotak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 5 13.5h5.5L9.5 22 19 9.5h-5.6z"/></svg></div>
+      <div><div class="logo-nama">Dashboard Biomassa</div><div class="logo-unit">PLN EPI · Direktorat Biomassa</div></div>
+    </div>
+    <div class="menu">
+      <button type="button" class="aktif"><svg class="ikon"><use href="#i-portofolio"/></svg>Portofolio kontrak<span class="badge">3</span></button>
+      <button type="button"><svg class="ikon"><use href="#i-tor"/></svg>Monitoring TOR</button>
+      <button type="button" aria-disabled="true"><svg class="ikon"><use href="#i-tor"/></svg>Menu nonaktif<span class="nanti">menyusul</span></button>
+    </div>
+    <div class="ringkas" style="margin-top:14px">
+      <button type="button"><div class="r-v">214</div><div class="r-l">Kontrak aktif</div></button>
+      <button type="button" class="aktif"><div class="r-v bad">27</div><div class="r-l">Sisa ≤ 1 bulan</div></button>
+      <button type="button"><div class="r-v">21</div><div class="r-l">Sisa 1–3 bulan</div></button>
+      <button type="button"><div class="r-v">555</div><div class="r-l">Expired</div></button>
+    </div>
+    <div class="tautan" style="margin-top:14px">
+      <a href="#"><span class="t-ikon b"><svg class="ikon ikon-sm"><use href="#i-globe"/></svg></span><span class="t-teks"><span class="t-judul">PLN Energi Primer Indonesia</span><span class="t-domain">plnepi.co.id</span></span><svg class="ikon"><use href="#i-keluar"/></svg></a>
+      <a href="#"><span class="t-ikon h"><svg class="ikon ikon-sm"><use href="#i-globe"/></svg></span><span class="t-teks"><span class="t-judul">Sumber data</span><span class="t-domain">docs.google.com/spreadsheets/…</span></span><svg class="ikon"><use href="#i-keluar"/></svg></a>
+    </div>
+    <div class="akun" style="margin-top:14px">
+      <span class="avatar a1">DB</span><div class="a-teks"><div class="a-nama">Direktorat Biomassa</div><div class="a-jab">Pengembangan usaha</div></div>
+    </div>
+  </div>
+
+  <h2 class="sub">Tombol</h2>
+  <div class="contoh-blok">
+    <button type="button" class="tbl utama"><svg class="ikon"><use href="#i-plus"/></svg>Tambah kontrak</button>
+    <button type="button" class="tbl">Sekunder</button>
+    <button type="button" class="tbl bahaya"><svg class="ikon"><use href="#i-hapus"/></svg>Hapus</button>
+    <button type="button" class="tbl kecil">Kecil</button>
+    <button type="button" class="tbl kecil ikon-saja" aria-label="Tema"><svg class="ikon"><use href="#i-moon"/></svg></button>
+    <button type="button" class="tbl" disabled>Nonaktif</button>
+  </div>
+
+  <h2 class="sub">Segmented control</h2>
+  <div class="contoh-blok">
+    <div class="seg"><button type="button" aria-selected="true">Ringkasan</button><button type="button">Per PLTU<span class="jml">49</span></button><button type="button">Per mitra<span class="jml">230</span></button></div>
+    <div class="seg kecil"><button type="button" aria-selected="true">ID</button><button type="button">EN</button></div>
+  </div>
+
+  <h2 class="sub">Label status, badge, avatar, kategori</h2>
+  <div class="contoh-blok">
+    <span class="lbl run">Berjalan</span><span class="lbl ok">Selesai</span><span class="lbl wait">Menunggu</span><span class="lbl bad">Masalah</span>
+    <span class="lbl pur">Ungu</span><span class="lbl teal">CIF</span><span class="lbl">FOB</span>
+    <span class="badge">27</span><span class="badge netral">769</span>
+  </div>
+  <div class="contoh-blok">
+    <span class="avatar a1">DB</span><span class="avatar a2">AS</span><span class="avatar a3">RK</span><span class="avatar a4">MN</span><span class="avatar a5">TP</span>
+    <span class="bendera"><svg class="ikon"><use href="#i-bendera"/></svg>Pemasok tunggal</span>
+  </div>
+  <div class="contoh-blok ket">
+    <span><i class="kat" style="background:var(--cat-1)"></i>Hijau</span><span><i class="kat" style="background:var(--cat-2)"></i>Arang</span><span><i class="kat" style="background:var(--cat-3)"></i>Cokelat</span>
+    <span><i class="kat" style="background:var(--cat-4)"></i>Toska</span><span><i class="kat" style="background:var(--cat-5)"></i>Oranye</span><span><i class="kat" style="background:var(--cat-6)"></i>Biru</span><span><i class="kat" style="background:var(--cat-7)"></i>Abu</span>
+  </div>
+
+  <h2 class="sub">Panel sorotan (KPI)</h2>
+  <div class="panel sorot kpi-sorot" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+    <div class="kpi"><div class="k-l">Jumlah kontrak</div><div class="k-v">120<span class="peny">/ 500</span></div><div class="k-s">Contoh angka</div></div>
+    <div class="kpi"><div class="k-l">Harga satuan rata-rata</div><div class="k-v">500.000<span class="peny">Rp/ton</span></div><div class="k-s">Exc PPN, tertimbang volume</div></div>
+    <div class="kpi-bawah"><span><b>30</b> unit PLTU</span><span><b>100</b> mitra</span></div>
+  </div>
+
+  <h2 class="sub">Panel, stat, progres</h2>
+  <div class="panel">
+    <div class="panel-kepala"><div><h2>Judul panel</h2><div class="ket">Keterangan panel 13px</div></div><button type="button" class="tbl kecil">Lihat semua</button></div>
+    <div class="stat-grid" style="grid-template-columns:repeat(3,1fr)">
+      <div class="stat"><div class="s-l">Kontrak</div><div class="s-v">25</div></div>
+      <div class="stat sorot"><div class="s-l">Volume</div><div class="s-v">250.000<small>ton</small></div></div>
+      <div class="stat"><div class="s-l">GCV</div><div class="s-v">3.200<small>kcal/kg</small></div></div>
+    </div>
+    <div style="margin-top:14px" class="ket">Realisasi 64%</div>
+    <div class="progres" style="margin-top:6px"><span style="width:64%"></span></div>
+  </div>
+
+  <h2 class="sub">Isian, dropdown filter, chip</h2>
+  <div class="contoh-blok">
+    <label class="cari" style="width:240px"><svg class="ikon ikon-sm"><use href="#i-search"/></svg><input class="isian" type="search" placeholder="Cari unit PLTU…"></label>
+    <div class="pilih"><button type="button" class="pilih-tbl"><span class="nama">Genco</span><span class="nilai">Semua</span><svg class="ikon"><use href="#i-down"/></svg></button></div>
+    <div class="pilih terisi"><button type="button" class="pilih-tbl"><span class="nama">Tahun:</span><span class="nilai">2026</span><svg class="ikon"><use href="#i-down"/></svg></button></div>
+  </div>
+  <div class="contoh-blok">
+    <span class="chip">Tahun: 2026<button type="button" aria-label="Hapus"><svg class="ikon"><use href="#i-x"/></svg></button></span>
+    <span class="chip">Skema: CIF<button type="button" aria-label="Hapus"><svg class="ikon"><use href="#i-x"/></svg></button></span>
+  </div>
+  <div class="pilih pilih-statis" style="max-width:300px">
+    <div class="pilih-menu">
+      <label class="cari kecil"><svg class="ikon ikon-sm"><use href="#i-search"/></svg><input class="isian" type="search" placeholder="Cari…"></label>
+      <div class="opsi"><label class="cek"><input type="checkbox" checked><span>PLN IP</span></label><label class="cek"><input type="checkbox"><span>PLN NP</span></label><label class="cek"><input type="checkbox"><span>UIW</span></label></div>
+      <div class="bawah"><button type="button" class="tbl kecil polos">Hapus pilihan</button><button type="button" class="tbl kecil utama">Selesai</button></div>
+    </div>
+  </div>
+
+  <h2 class="sub">Catatan dan masalah</h2>
+  <div class="catatan"><svg class="ikon"><use href="#i-info"/></svg><div>Konsentrasi pemasok: 3 mitra teratas memegang <b>27%</b> volume.</div></div>
+  <div class="catatan masalah"><svg class="ikon"><use href="#i-bendera"/></svg><div><span class="teks-masalah">3 unit PLTU</span> dipasok hanya 1 mitra.</div></div>
+
+  <h2 class="sub">Grafik batang</h2>
+  <div class="panel">
+    <div class="hbar">
+      <div class="hbar-baris"><span class="hbar-nama">Kategori A</span><span class="hbar-jalur"><span class="hbar-isi" style="display:block;width:100%"></span></span><span class="hbar-nilai">5.000.000</span></div>
+      <div class="hbar-baris"><span class="hbar-nama">Kategori B</span><span class="hbar-jalur"><span class="hbar-isi" style="display:block;width:64%"></span></span><span class="hbar-nilai">3.200.000</span></div>
+      <div class="hbar-baris lain"><span class="hbar-nama">Lainnya (10)</span><span class="hbar-jalur"><span class="hbar-isi" style="display:block;width:15%"></span></span><span class="hbar-nilai">750.000</span></div>
+    </div>
+  </div>
+
+  <h2 class="sub">Tabel</h2>
+  <div class="tabel-wadah">
+    <table class="tabel">
+      <thead><tr><th>Unit PLTU</th><th>Mitra</th><th class="kanan">Volume (ton)<span class="panah">▼</span></th><th>Tgl Berakhir</th><th>Due Date</th></tr></thead>
+      <tbody>
+        <tr><td>PLTU Contoh 1</td><td>PT Mitra Contoh Satu</td><td class="kanan">100.000</td><td class="tgl">08/06/2031</td><td><span class="kosong">-</span></td></tr>
+        <tr><td>PLTU Contoh 2</td><td>PT Mitra Contoh Dua</td><td class="kanan">80.000</td><td class="tgl">31/12/2026</td><td><span class="lbl bad">&gt;1</span></td></tr>
+        <tr><td>PLTU Contoh 3</td><td>CV Mitra Contoh Tiga</td><td class="kanan">20.000</td><td class="tgl">28/02/2027</td><td><span class="lbl wait">&gt;3</span></td></tr>
+        <tr class="lewat"><td>PLTU Contoh 4</td><td>PT Mitra Contoh Empat</td><td class="kanan">50.000</td><td class="tgl">31/12/2024</td><td><span class="lbl">expired</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="sub">Pop-up</h2>
+  <div style="background:var(--ov);padding:20px;border-radius:12px">
+    <div class="dlg">
+      <div class="dlg-kepala"><h2>Unduh data</h2><button type="button" class="tbl kecil polos ikon-saja" aria-label="Tutup"><svg class="ikon"><use href="#i-x"/></svg></button></div>
+      <div class="dlg-isi"><label class="cek"><input type="checkbox" checked><span>Sertakan kolom harga</span></label><label class="cari"><svg class="ikon ikon-sm"><use href="#i-search"/></svg><input class="isian" placeholder="Nama file"></label></div>
+      <div class="dlg-kaki"><button type="button" class="tbl">Batal</button><button type="button" class="tbl utama"><svg class="ikon"><use href="#i-unduh"/></svg>Unduh</button></div>
+    </div>
+  </div>
+
+  <h2 class="sub">Token warna</h2>
+  <div class="swatch-grid tok"></div>
+</template>
+
+<script>
+const TOKEN=['--bg','--side','--card','--soft','--seg','--line','--ink','--ink2','--ink-mute','--accent','--action','--sky','--active-bg','--active-ink','--logo-bolt','--bad','--ok-bar'];
+[['terang','Tema terang'],['gelap','Tema gelap']].forEach(([id,nama])=>{
+  const sec=document.getElementById(id);
+  sec.appendChild(document.getElementById('isi').content.cloneNode(true));
+  sec.querySelector('.tema-nama').textContent=nama;
+  sec.querySelector('.tok').innerHTML=TOKEN.map(t=>`<div class="swatch"><i style="background:var(${t})"></i><span>${t}</span></div>`).join('');
+});
+</script>
+</body>
+</html>
