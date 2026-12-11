@@ -18,6 +18,8 @@ Google Sheet ──(06.00 WIB setiap hari / tombol manual)──► GitHub Actio
 | File | Fungsi |
 |---|---|
 | `web/index.html` | Tampilan dashboard (login kode, Ringkasan, Per PLTU, Per Jenis Biomassa, Per Nama Mitra) |
+| `web/style.css` | Sistem desain (warna PLN, huruf Barlow, tema terang/gelap). Urutan: variabel tema → dasar → komponen → kerangka → per halaman → cetak |
+| `web/contoh_komponen.html` | Halaman contoh semua komponen di kedua tema (tanpa data) |
 | `scripts/sync.py` | Ambil Google Sheet, validasi, enkripsi, tulis `kontrak.enc.json` |
 | `scripts/parser_kontrak.py` | Aturan parsing dari dashboard lama (CIF/FOB, harga, Genco), tidak diubah |
 | `_github/workflows/sync.yml` → ganti nama jadi `.github/...` | Jadwal harian + tombol "Run workflow" + deploy ke Pages |
