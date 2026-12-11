@@ -57,62 +57,32 @@
 </section>
 
 <div class="kerangka" id="app" hidden>
-  <aside class="sisi" id="sisi" aria-label="Navigasi">
-    <div class="logo">
-      <div class="logo-kotak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 5 13.5h5.5L9.5 22 19 9.5h-5.6z"/></svg></div>
-      <div><div class="logo-nama">Dashboard Biomassa</div><div class="logo-unit">PLN EPI · Direktorat Biomassa</div></div>
-    </div>
-
-    <div class="alat-laci" id="alat-laci"></div>
-
-    <nav>
-      <div class="sisi-judul" data-i18n="menu">Menu</div>
-      <div class="menu">
-        <button type="button" class="aktif" aria-current="page"><svg class="ikon"><use href="#i-portofolio"/></svg><span data-i18n="portofolio">Portofolio kontrak</span><span class="badge netral" id="menu-jml"></span></button>
-        <button type="button" aria-disabled="true" title="Monitoring TOR akan ditambahkan pada tahap berikutnya"><svg class="ikon"><use href="#i-tor"/></svg><span data-i18n="tor">Monitoring TOR</span><span class="nanti" data-i18n="menyusul">menyusul</span></button>
-      </div>
-    </nav>
-
-    <div>
-      <div class="sisi-judul" data-i18n="jatuhTempo">Status jatuh tempo</div>
-      <div class="ringkas" id="ringkas"></div>
-    </div>
-
-    <div>
-      <div class="sisi-judul" data-i18n="tautan">Tautan</div>
-      <div class="tautan" id="tautan"></div>
-    </div>
-
-    <div class="akun">
-      <span class="avatar a1">DB</span>
-      <div class="a-teks"><div class="a-nama">Direktorat Biomassa</div><div class="a-jab" data-i18n="pengembangan">Pengembangan usaha</div></div>
-      <button type="button" class="tbl polos kecil ikon-saja" id="tbl-akun" aria-label="Menu lainnya" aria-haspopup="menu"><svg class="ikon"><use href="#i-titik3"/></svg></button>
-      <div class="menu-kecil" id="menu-akun" role="menu" hidden style="bottom:44px;right:0">
-        <button type="button" role="menuitem" id="akun-csv"><svg class="ikon"><use href="#i-unduh"/></svg><span data-i18n="unduhSemua">Unduh semua data (CSV)</span></button>
-        <button type="button" role="menuitem" id="akun-keluar"><svg class="ikon"><use href="#i-pintu"/></svg><span data-i18n="keluar">Keluar</span></button>
-        <button type="button" role="menuitem" id="akun-cetak"><svg class="ikon"><use href="#i-cetak"/></svg><span data-i18n="cetak">Cetak halaman</span></button>
-      </div>
-    </div>
-  </aside>
-  <div class="laci-ov" id="laci-ov"></div>
-
   <div class="utama-kol">
     <header class="atas">
-      <button type="button" class="tbl polos ikon-saja tbl-menu" id="tbl-laci" aria-label="Buka menu"><svg class="ikon"><use href="#i-menu"/></svg></button>
-      <span class="judul-hp" data-i18n="portofolio">Portofolio kontrak</span>
-      <span class="tanggal" id="tanggal"></span>
+      <div class="logo">
+        <div class="logo-kotak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 5 13.5h5.5L9.5 22 19 9.5h-5.6z"/></svg></div>
+        <div><div class="logo-nama">Dashboard Kontrak Biomassa</div><div class="logo-unit">PLN EPI · Direktorat Biomassa</div></div>
+      </div>
+      <nav class="nav-atas" aria-label="Menu utama">
+        <button type="button" class="aktif" aria-current="page"><svg class="ikon"><use href="#i-portofolio"/></svg>Portofolio kontrak</button>
+        <button type="button" aria-disabled="true" title="Monitoring TOR akan ditambahkan pada tahap berikutnya"><svg class="ikon"><use href="#i-tor"/></svg>Monitoring TOR<span class="nanti">menyusul</span></button>
+      </nav>
       <div class="kanan">
-        <div class="alat-atas" id="alat-atas" style="display:flex;gap:10px;align-items:center">
-          <div class="pilih" id="f-tahun"></div>
-          <button type="button" class="tbl kecil ikon-saja" id="tbl-tema" aria-label="Ganti tema"><svg class="ikon"><use href="#i-moon"/></svg></button>
-          <div class="seg kecil" role="tablist" aria-label="Bahasa" id="seg-bahasa">
-            <button type="button" data-lang="id" aria-selected="true">ID</button>
-            <button type="button" data-lang="en" aria-selected="false">EN</button>
+        <span class="tanggal" id="tanggal"></span>
+        <div class="pilih" id="f-tahun"></div>
+        <button type="button" class="tbl kecil ikon-saja tbl-notif" id="tbl-notif" aria-label="Kontrak berakhir ≤ 1 bulan" title="Kontrak berakhir ≤ 1 bulan">
+          <svg class="ikon"><use href="#i-lonceng"/></svg><span class="badge" id="notif-badge"></span>
+        </button>
+        <button type="button" class="tbl kecil ikon-saja" id="tbl-tema" aria-label="Ganti tema"><svg class="ikon"><use href="#i-moon"/></svg></button>
+        <div class="akun-atas">
+          <button type="button" class="tbl-akun" id="tbl-akun" aria-label="Menu akun" aria-haspopup="menu"><span class="avatar a1">DB</span></button>
+          <div class="menu-kecil" id="menu-akun" role="menu" hidden style="top:44px;right:0">
+            <div class="menu-kepala"><b>Direktorat Biomassa</b><span class="ket">Pengembangan usaha</span></div>
+            <button type="button" role="menuitem" id="akun-csv"><svg class="ikon"><use href="#i-unduh"/></svg><span>Unduh semua data (CSV)</span></button>
+            <button type="button" role="menuitem" id="akun-cetak"><svg class="ikon"><use href="#i-cetak"/></svg><span>Cetak halaman</span></button>
+            <button type="button" role="menuitem" id="akun-keluar"><svg class="ikon"><use href="#i-pintu"/></svg><span>Keluar</span></button>
           </div>
         </div>
-        <button type="button" class="tbl polos ikon-saja notif-hp" id="tbl-notif" aria-label="Kontrak berakhir ≤ 1 bulan" style="position:relative">
-          <svg class="ikon"><use href="#i-lonceng"/></svg><span class="badge" id="notif-badge" style="position:absolute;top:2px;right:0;transform:scale(.85)"></span>
-        </button>
       </div>
     </header>
 
@@ -146,6 +116,7 @@
           <span class="spasi"></span>
           <span class="filter-info" id="filter-info"></span>
         </div>
+        <div class="status-baris"><span class="status-judul">Status jatuh tempo</span><div class="ringkas" id="ringkas"></div></div>
         <div class="filter-aktif" id="filter-aktif" hidden></div>
       </section>
 
@@ -230,7 +201,7 @@
    Konfigurasi
    ========================================================= */
 // Tautan di sidebar. Isi url sesuai kebutuhan; item tanpa url tidak ditampilkan.
-const TAUTAN = [
+const TAUTAN_TIDAK_DIPAKAI = [
   {judul:'PLN Energi Primer Indonesia', url:'https://www.plnepi.co.id', warna:'b'},
   {judul:'Sumber data (spreadsheet)', url:'', warna:'h'},
   {judul:'Panduan dashboard', url:'', warna:'a'},
@@ -238,31 +209,8 @@ const TAUTAN = [
 const PER_HAL = 25;
 let DATA = [], META = {};   // diisi setelah data terenkripsi berhasil dibuka
 
-/* =========================================================
-   Bahasa
-   ========================================================= */
-const KAMUS = {
-  id:{},
-  en:{menu:'Menu',portofolio:'Contract portfolio',tor:'TOR monitoring',menyusul:'coming',jatuhTempo:'Due-date status',tautan:'Links',pengembangan:'Business development',
-    unduhSemua:'Download all data (CSV)',keluar:'Sign out',cetak:'Print page',ringkasan:'Summary',perPltu:'By plant',perJenis:'By biomass type',perMitra:'By supplier',reset:'Reset filters',unduhCsv:'Download CSV',
-    komposisi:'Portfolio composition',volume:'Volume',nilai:'Value',jenisBiomassa:'Biomass type',skema:'Scheme',moda:'Mode',metode:'Procurement method',volTahun:'Volume by year',
-    volTahunKet:'Contracted tonnes by contract year',top10:'Top 10 plants by volume',top10Ket:'Click a plant to see its details',mendekati:'Contracts nearing end',mendekatiKet:'≤ 92 days left from today',
-    lihatSemua:'Show all',rincian:'Contract details',rincianKet:'Click a column header to sort',cariTabel:'Search plant, supplier, contract no…',nama:'Name',
-    leg1:'>1 · ≤ 1 month left',leg3:'>3 · ≤ 3 months left',legExp:'expired · already ended',legAman:'safe · > 3 months left'}
-};
-let BAHASA = 'id';
-function t(k, id){ return (BAHASA==='en' && KAMUS.en[k]) ? KAMUS.en[k] : id; }
-function terapkanBahasa(){
-  document.documentElement.lang = BAHASA;
-  document.querySelectorAll('[data-i18n]').forEach(el=>{
-    if(!el.dataset.idText) el.dataset.idText = el.textContent;
-    el.textContent = t(el.dataset.i18n, el.dataset.idText);
-  });
-  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{
-    if(!el.dataset.idPh) el.dataset.idPh = el.placeholder;
-    el.placeholder = t(el.dataset.i18nPh, el.dataset.idPh);
-  });
-}
+const BAHASA = 'id';   // satu bahasa (Indonesia)
+const t = (k, id) => id;
 
 /* =========================================================
    Aturan data (sama dengan versi sebelumnya)
@@ -449,7 +397,7 @@ function labelPilih(id){
 }
 function tutupSemuaPilih(){ document.querySelectorAll('.pilih.buka').forEach(p=>{ p.classList.remove('buka'); p.querySelector('.pilih-tbl').setAttribute('aria-expanded','false'); }); }
 document.addEventListener('click',()=>{ tutupSemuaPilih(); document.getElementById('menu-akun').hidden=true; });
-document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ tutupSemuaPilih(); document.getElementById('menu-akun').hidden=true; document.body.classList.remove('laci-buka'); } });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ tutupSemuaPilih(); document.getElementById('menu-akun').hidden=true; } });
 
 function renderChipAktif(){
   const box=document.getElementById('filter-aktif'); const chips=[];
@@ -695,18 +643,11 @@ function renderSisi(){
   const simpan=S.due; S.due=null; const rows=barisDasar(); S.due=simpan;
   const c={aktif:0,soon1:0,soon3:0,expired:0};
   rows.forEach(r=>{ const d=dueInfo(r).cls; if(d!=='expired') c.aktif++; if(c[d]!=null) c[d]++; });
-  const kotak=(k,kelas)=>`<button type="button" class="${S.due===k?'aktif':''}" data-due="${k}" aria-pressed="${S.due===k}"><div class="r-v ${kelas}">${idn(c[k])}</div><div class="r-l">${esc(DUE_NAMA[k][BAHASA==='en'?1:0])}</div></button>`;
+  const kotak=(k,kelas)=>`<button type="button" class="${S.due===k?'aktif':''}" data-due="${k}" aria-pressed="${S.due===k}"><span class="r-v ${kelas}">${idn(c[k])}</span><span class="r-l">${esc(DUE_NAMA[k][0])}</span></button>`;
   const box=document.getElementById('ringkas');
   box.innerHTML=kotak('aktif','')+kotak('soon1',c.soon1?'bad':'')+kotak('soon3','')+kotak('expired','');
-  box.querySelectorAll('button').forEach(b=>b.onclick=()=>{ S.due = S.due===b.dataset.due?null:b.dataset.due; if(S.hal!=='ringkasan') keHal('ringkasan'); else segarkan(); document.body.classList.remove('laci-buka'); });
+  box.querySelectorAll('button').forEach(b=>b.onclick=()=>{ S.due = S.due===b.dataset.due?null:b.dataset.due; segarkan(); });
   const nb=document.getElementById('notif-badge'); nb.textContent=c.soon1; nb.hidden=!c.soon1;
-  document.getElementById('menu-jml').textContent=idn(DATA.length);
-}
-function renderTautan(){
-  const ada=TAUTAN.filter(x=>x.url);
-  document.getElementById('tautan').innerHTML = ada.map(x=>{ let dom=''; try{dom=new URL(x.url).hostname.replace(/^www\./,'');}catch(e){}
-    return `<a href="${esc(x.url)}" target="_blank" rel="noopener"><span class="t-ikon ${x.warna}">${ikon('globe','ikon-sm')}</span><span class="t-teks"><span class="t-judul">${esc(x.judul)}</span><span class="t-domain">${esc(dom)}</span></span>${ikon('keluar')}</a>`; }).join('');
-  document.getElementById('tautan').parentElement.hidden=!ada.length;
 }
 function keHal(h){
   S.hal=h; S.halDetail=1; S.urutDetail={key:'volume',dir:'desc'};
@@ -740,10 +681,8 @@ function init(){
   const hari=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   document.getElementById('tanggal').textContent=hari;
   FILTER_DEF.forEach(([id])=>bangunPilih(id));
-  renderTautan();
   setTema(document.documentElement.getAttribute('data-tema')==='gelap');
   document.getElementById('tbl-tema').onclick=()=>setTema(document.documentElement.getAttribute('data-tema')!=='gelap');
-  segKlik('seg-bahasa','lang',l=>{ BAHASA=l; terapkanBahasa(); segarkan(); });
   segKlik('tab-hal','hal',h=>{ history.replaceState(null,'',h==='ringkasan'?location.pathname:'#'+h); keHal(h); });
   segKlik('seg-dimensi','dim',d=>{ S.dim=d; renderKomposisi(barisDasar()); });
   segKlik('seg-ukuran','ukuran',u=>{ S.ukuran=u; renderKomposisi(barisDasar()); });
@@ -758,15 +697,7 @@ function init(){
   document.getElementById('tbl-akun').onclick=e=>{ e.stopPropagation(); const m=document.getElementById('menu-akun'); m.hidden=!m.hidden; };
   document.getElementById('akun-csv').onclick=()=>unduh('kontrak_biomassa_semua.csv',DATA,KOLOM);
   document.getElementById('akun-cetak').onclick=()=>window.print();
-  // laci (layar kecil): pindahkan alat bilah atas ke dalam laci
-  const alat=document.getElementById('alat-atas'), laci=document.getElementById('alat-laci'), atasKanan=document.querySelector('.atas .kanan');
-  const mq=matchMedia('(max-width:900px)');
-  const pindah=()=>{ if(mq.matches){ laci.appendChild(alat); alat.style.display='flex'; alat.style.flexWrap='wrap'; } else { atasKanan.insertBefore(alat,atasKanan.firstChild); document.body.classList.remove('laci-buka'); } };
-  mq.addEventListener('change',pindah); pindah();
   document.getElementById('tbl-filter-hp').onclick=e=>{ const b=e.currentTarget, buka=b.getAttribute('aria-expanded')!=='true'; b.setAttribute('aria-expanded',buka); document.querySelector('.filter-bar').classList.toggle('buka-hp',buka); b.querySelector('span').textContent=buka?'Sembunyikan filter':'Tampilkan filter'; };
-  document.getElementById('tbl-laci').onclick=()=>document.body.classList.add('laci-buka');
-  document.getElementById('laci-ov').onclick=()=>document.body.classList.remove('laci-buka');
-  terapkanBahasa();
   const h=location.hash.slice(1); if(DETAIL[h]) keHal(h); else segarkan();
   window.addEventListener('hashchange',()=>{ const x=location.hash.slice(1); keHal(DETAIL[x]?x:'ringkasan'); });
 }
